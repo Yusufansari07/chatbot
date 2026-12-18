@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────
+   Ethereal Sanctuary Design System
+   ───────────────────────────────────────── */
+@theme {
+  /* Palette */
+  --color-ink-900: #1a1820;
+  --color-ink-700: #3f3b4d;
+  --color-ink-400: #7a7690;   /* bumped from #8c889f for WCAG AA on white */
+
+  --color-snow-lavender: #f9f8fd;
+  --color-muted-lavender: #d0cde1;
+  --color-deep-indigo: #2b2544;
+  --color-sage-500: #a3b1a6;
+
+  /* Brand colours */
+  --color-brand-400: #6c63a6;
+  --color-brand-500: #5b52a0;
+  --color-brand-600: #4a4290;
+  --color-brand-700: #3a3278;
+
+  /* Semantic aliases */
+  --color-text-main:      #1a1820;
+  --color-text-secondary: #3f3b4d;
+  --color-text-muted:     #7a7690;
+  --color-border-main:    rgba(208, 205, 225, 0.45);
+
+  /* Backgrounds */
+  --color-bg-app:   var(--color-snow-lavender);
+  --color-bg-glass: rgba(255, 255, 255, 0.4);
+  --color-bg-panel: rgba(249, 248, 253, 0.7);
+
+  /* Accents */
+  --color-accent-soft:   rgba(43, 37, 68, 0.05);
+  --color-accent-medium: rgba(43, 37, 68, 0.15);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+      radial-gradient(ellipse 70% 70% at 20% 30%, rgba(208,205,225,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 80% 70%, rgba(163,177,166,0.12) 0%, transparent 60%),
+      var(--color-bg-app);
+  }
+
+  h1, h2, h3 { font-family: var(--font-serif); }
+
+  ::selection {
+    background: var(--color-muted-lavender);
+    color: var(--color-deep-indigo);
+  }
+
+  /* ── Global keyboard focus ring ── */
+  /* Covers every interactive element that gains :focus-visible */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Inputs + textareas: ring instead of outline */
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+}
+
+@layer utilities {
+
+  /* ── Noise overlay ── */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* ── Frosted Glass ── */
+  .frosted-glass {
+    background: var(--color-bg-glass);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  .frosted-panel {
+    background: var(--color-bg-panel);
+    backdrop-filter: blur(24px) saturate(120%);
+    -webkit-backdrop-filter: blur(24px) saturate(120%);
+    border-right: 1px solid rgba(255,255,255,0.7);
+  }
+
+  /* Header variant */
+  .glass {
+    background: rgba(249, 248, 253, 0.80);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+
+  /* ── Shadows ── */
+  .shadow-soft {
+    box-shadow: 0 4px 20px rgba(43, 37, 68, 0.04),
+                0 1px 3px  rgba(43, 37, 68, 0.02);
+  }
+  .shadow-deep {
+    box-shadow: 0 12px 40px rgba(43, 37, 68, 0.06),
+                0 4px 12px  rgba(43, 37, 68, 0.03);
+  }
+  .shadow-elevated {
+    box-shadow: 0 20px 60px rgba(43, 37, 68, 0.10),
+                0 8px 20px  rgba(43, 37, 68, 0.05);
+  }
+  .shadow-glow-sm {
+    box-shadow: 0 4px 20px rgba(91, 82, 160, 0.35),
+                0 1px 4px  rgba(91, 82, 160, 0.2);
+  }
+}
+
+/* ── Scrollbars ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-accent-medium);
+  border-radius: 99px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(43, 37, 68, 0.28);
+}
+
+/* ── Animations ── */
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 0.72; transform: scale(1.03); }
+}
+@keyframes waveform {
+  0%, 100% { height: 4px; }
+  50%       { height: 16px; }
+}
+@keyframes shimmer {
+  0%   { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%)  skewX(-15deg); }
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-breathe { animation: breathe 8s ease-in-out infinite; }
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.6) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+
+/* ── Typing indicator ── */
+.waveform-bar {
+  width: 3px;
+  border-radius: 99px;
+  background: var(--color-deep-indigo);
+  animation: waveform 1.2s ease-in-out infinite;
+}
+.waveform-bar:nth-child(1) { animation-delay: 0.0s; }
+.waveform-bar:nth-child(2) { animation-delay: 0.15s; }
+.waveform-bar:nth-child(3) { animation-delay: 0.30s; }
+.waveform-bar:nth-child(4) { animation-delay: 0.15s; }
+.waveform-bar:nth-child(5) { animation-delay: 0.0s; }
+
+/* ── AI message markdown prose (compact bubble) ── */
+.ai-prose { font-weight: 300; }
+.ai-prose p            { margin-bottom: 0.4em; }
+.ai-prose p:last-child { margin-bottom: 0; }
+.ai-prose strong       { font-weight: 600; color: var(--color-ink-900); }
+.ai-prose em           { font-style: italic; }
+.ai-prose ul           { list-style: disc;    padding-left: 1.1em; margin-top: 0.15em; margin-bottom: 0.4em; }
+.ai-prose ol           { list-style: decimal; padding-left: 1.1em; margin-top: 0.15em; margin-bottom: 0.4em; }
+.ai-prose li           { margin-bottom: 0.15em; }
+.ai-prose h3,
+.ai-prose h4           { font-family: var(--font-sans); font-weight: 600; font-size: 0.88em; margin-bottom: 0.3em; margin-top: 0.35em; }
+.ai-prose a            { color: var(--color-brand-500); text-decoration: underline; }
+.ai-prose code         { background: rgba(43,37,68,0.07); border-radius: 4px; padding: 0.1em 0.3em; font-size: 0.86em; }
+
+/* ── Message thread background — slightly warmer so white bubbles contrast ── */
+.messages-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,   rgba(208,205,225,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(163,177,166,0.07) 0%, transparent 70%),
+    #f4f3f9;
+}
+
+/* ── Timestamp divider ── */
+.timestamp-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 8px;
+  animation: fadeSlideIn 0.25s ease;
+}
+.timestamp-divider::before,
+.timestamp-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(208,205,225,0.5);
+}
+.timestamp-divider span {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* ── Copy button ── */
+.copy-btn {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.message-group:hover .copy-btn {
+  opacity: 1;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe,
+  .animate-shimmer,
+  .waveform-bar {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
